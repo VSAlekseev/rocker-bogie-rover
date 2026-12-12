@@ -1,0 +1,16 @@
+# PlatformIO build
+.pio/
+06_firmware/.pio/
+
+# the archive duplicates 06_final_print/1_changed and 2_unchanged
+06_final_print/final_print.zip
+
+# Python / CAD
+__pycache__/
+*.pyc
+
+# OS files
+desktop.ini
+Thumbs.db
+.DS_Store
+.claude/

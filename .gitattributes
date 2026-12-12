@@ -1,0 +1,5 @@
+# Store CAD files as is, without line-ending conversion
+*.stl  binary
+*.step binary
+*.3mf  binary
+*.png  binary
