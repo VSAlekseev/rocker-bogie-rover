@@ -18,13 +18,13 @@ A small six-wheeled rover with Mars-rover-style rocker-bogie suspension. The bod
 | [`06_firmware/`](06_firmware) | ESP32-S3 firmware (PlatformIO / Arduino IDE) and its [README](06_firmware/README.md) |
 | [`ASSEMBLY.md`](ASSEMBLY.md) | **Build guide:** what to buy, what to print, assembly order, wiring, first run |
 | [`04_assembly/`](04_assembly) | Assembly drawings (images) |
-| [`05_electronics/`](05_electronics) | Wiring schematic, board placement |
-| [`03_body_v2/wiring.png`](03_body_v2/wiring.png) | Power and connection block diagram |
+| [`05_electronics/power_wiring.png`](05_electronics/power_wiring.png) | Power and signal wiring, as built |
+| [`05_electronics/layout_final.png`](05_electronics/layout_final.png) | Where each module sits inside the body |
 | [`rocker.3mf`](rocker.3mf) | Bambu Studio / OrcaSlicer project with all final parts laid out on plates |
-| [`cad/`](cad) | Parametric CadQuery (Python) model that all STLs were generated from |
+| [`cad/`](cad) | Parametric CadQuery (Python) model that all STLs were generated from. Current body: `body_final.py`; `export_final.py` rebuilds `06_final_print` |
 | `01_test_pod_wheel/`, `02_suspension/`, `03_body/`, `03_body_v2/` | Earlier iterations, kept as design history. Don't print them: everything current is in `06_final_print` |
 
-> The labels on the drawings in `04_assembly/` and `05_electronics/` are in Ukrainian. [ASSEMBLY.md](ASSEMBLY.md) explains them in English.
+> The other images in `05_electronics/` and `03_body_v2/` belong to earlier iterations and have Ukrainian labels. The current wiring and layout are the two files above.
 
 ## Quick start
 
