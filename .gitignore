@@ -1,9 +1,9 @@
 # PlatformIO build
 .pio/
-06_firmware/.pio/
+firmware/.pio/
 
-# the archive duplicates 06_final_print/1_changed and 2_unchanged
-06_final_print/final_print.zip
+# earlier design iterations, kept locally only (they are in the git history)
+_archive/
 
 # Python / CAD
 __pycache__/
