@@ -11,7 +11,7 @@ This guide takes you from a pile of printed parts to a driving rover. Build in t
 
 A full build takes about two evenings once the parts are printed.
 
-![Assembled rover](04_assembly/1_overview.png)
+![Assembled rover](docs/1_overview.png)
 
 **Directions used in this guide.** Front, rear, left and right are seen from behind the rover, looking forward. "Outside" means away from the body, "inside" means toward the body.
 
@@ -78,7 +78,7 @@ All screws go straight into the plastic, with no threaded inserts. The tap holes
 
 ## 2. Printing
 
-Print **only** the contents of [`06_final_print/`](06_final_print). Everything else in the repository is design history. The number after `_x` in a file name is the number of copies.
+Print everything in [`print/`](print). The number after `_x` in a file name is the number of copies.
 
 - **Printer:** Bambu Lab A1 mini, 0.4 mm nozzle.
 - **Material:** PLA+ (plain PLA also works).
@@ -86,7 +86,7 @@ Print **only** the contents of [`06_final_print/`](06_final_print). Everything e
 - **Stronger parts (recommended):** 3–4 walls and 30–40 % infill for the parts that carry the rover's weight: `pin_P1`, `pin_P2`, `rocker_hub_L/R`, `front_arm`, `bogie`, `pod`.
 - **Orientation:** the STLs are already oriented for printing. Don't rotate them.
 - **Elephant's foot:** turn on elephant-foot compensation (or trim the first layer by hand). Otherwise the first layer swells, and the pins and pods won't fit.
-- **Ready-made project:** [`rocker.3mf`](rocker.3mf), with all parts laid out on plates.
+- **Ready-made project:** [`print/rocker.3mf`](print/rocker.3mf), with all parts laid out on plates.
 
 ### Test the fit first
 
@@ -97,36 +97,33 @@ Holes in the model are 0.4 mm oversize, tuned to the author's printer. Before pr
 
 If either is off, adjust the model (see [Appendix A](#appendix-a-fits-and-tuning-for-your-printer)) and regenerate the STLs.
 
-### `06_final_print/1_changed/`: changed after the first prototype
+### Parts list
+
+All files are in [`print/`](print). Parts marked * changed after the first prototype; if you printed the earlier version, reprint only those.
 
 | File | Qty | What it is |
 |---|---|---|
-| `body_tub_x1` | 1 | Body tub: P1 pillars, panel slots, deck posts, battery and charger cradles, cable notches |
-| `front_panel_lens10_x1` | 1 | Front panel with a 10.6 mm window for the camera lens |
-| `rear_panel_switch8_x1` | 1 | Rear panel: 8 mm switch hole and the charger's USB-C cutout |
-| `wheel_L_x3` / `wheel_R_x3` | 3 + 3 | Wheels. The chevron tread of left and right wheels is mirrored |
-| `bms_tray_48x20_x1` | 1 | BMS tray (screws to the deck grid) |
-| `charger_clamp_x1` | 1 | Clamp that holds the charger board down |
-| `board_clip_h10_x6` | 6 | Swivel clips that hold the ESP32 and the perfboard on the deck |
-
-**Mark the wheels** "L" and "R" on the inside as they come off the printer. Otherwise they are hard to tell apart.
-
-### `06_final_print/2_unchanged/`: same as the first prototype
-
-| File | Qty | What it is |
-|---|---|---|
+| `body_tub_x1` * | 1 | Body tub: P1 pillars, panel slots, deck posts, battery and charger cradles, cable notches |
+| `front_panel_lens10_x1` * | 1 | Front panel with a 10.6 mm window for the camera lens |
+| `rear_panel_switch8_x1` * | 1 | Rear panel: 8 mm switch hole and the charger's USB-C cutout |
+| `lid_x1` | 1 | Lid with an M2 grid for outside modules and the differential post |
+| `deck_x1` | 1 | Deck: the electronics shelf with an M2 grid, 10 mm pitch |
+| `wheel_L_x3` / `wheel_R_x3` * | 3 + 3 | Wheels. The chevron tread of left and right wheels is mirrored |
 | `pod_x6` | 6 | Servo pods. The wheel turns on the pod's collar, so bumps load the pod, not the servo shaft |
 | `front_arm_x2` | 2 | Front arms. The disc at the end closes the back of the front pod |
 | `bogie_x2` | 2 | Bogies: carry the middle and rear wheels |
 | `rocker_hub_L_x1` / `rocker_hub_R_x1` | 1 + 1 | Rocker hubs: P1 joint to the body, P2 joint to the bogie, differential lever, bogie stop arc |
-| `pin_P2_x2` | 2 | Rocker-to-bogie pin: Ø12 pressed into the hub, Ø14 shoulder for the bogie |
 | `pin_P1_x2`, `spacer_P1_x2` | 2 + 2 | Rocker-to-body pin and the spacer between hub and body |
+| `pin_P2_x2` | 2 | Rocker-to-bogie pin: Ø12 pressed into the hub, Ø14 shoulder for the bogie |
 | `stop_sleeve_x4` | 4 | Rocker stop sleeves (limit rocker travel to ±30°) |
-| `deck_x1` | 1 | Deck: the electronics shelf with an M2 grid, 10 mm pitch |
-| `lid_x1` | 1 | Lid with an M2 grid for outside modules and the differential post |
 | `diff_bar_x1`, `diff_link_x2` | 1 + 2 | Differential bar and links |
 | `pivot_bushing_M4_x1`, `bushing_lever_4.6_x2`, `bushing_bar_7.3_x2` | 1 + 2 + 2 | Differential bushings |
 | `lm2596_plate_x1` | 1 | LM2596 mounting plate |
+| `bms_tray_48x20_x1` * | 1 | BMS tray (screws to the deck grid) |
+| `charger_clamp_x1` * | 1 | Clamp that holds the charger board down |
+| `board_clip_h10_x6` * | 6 | Swivel clips that hold the ESP32 and the perfboard on the deck |
+
+**Mark the wheels** "L" and "R" on the inside as they come off the printer. Otherwise they are hard to tell apart.
 
 ---
 
@@ -141,7 +138,7 @@ If either is off, adjust the model (see [Appendix A](#appendix-a-fits-and-tuning
 
 ## 4. Wheel modules (×6)
 
-![Wheel module](04_assembly/2_wheel_module.png)
+![Wheel module](docs/2_wheel_module.png)
 
 A wheel module is a wheel plus a pod with a servo, mounted on the disc of an arm. `front_arm` carries the front wheel; `bogie` carries the middle and the rear wheels. `front_arm` and `bogie` are the same part on both sides; only the wheels differ.
 
@@ -158,7 +155,7 @@ Build the three modules of one side with `wheel_L`, the other three with `wheel_
 
 ## 5. Sides (×2)
 
-![Side assembly](04_assembly/3_side.png)
+![Side assembly](docs/3_side.png)
 
 The drawing shows the left side with the parts pulled apart along their axes.
 
@@ -192,9 +189,9 @@ Route the servo cables along the beams with zip ties, leaving enough slack at P1
 
 ## 7. Electronics
 
-![Wiring](05_electronics/power_wiring.png)
+![Wiring](docs/power_wiring.png)
 
-![Layout inside the body](05_electronics/layout_final.png)
+![Layout inside the body](docs/layout_final.png)
 
 ### 7.1 Power path
 
@@ -254,7 +251,7 @@ Do this on the bench, before the BMS goes into its tray. Order of work:
    - The board edge sits 10 mm above the deck, which leaves room for the wires soldered underneath.
    - Shift a board a few millimetres if needed so its edges land within reach of the grid holes.
 
-![Board clip and charger clamp](06_final_print/new_parts.png)
+![Board clip and charger clamp](docs/board_clip_and_charger_clamp.png)
 
 ### 7.6 Perfboard
 
@@ -295,7 +292,7 @@ Stick the camera to the inside of the front panel with double-sided tape or a li
 
 ## 8. Panels, lid and differential
 
-![Differential](04_assembly/4_differential.png)
+![Differential](docs/4_differential.png)
 
 1. **Front panel.** Slide the front panel (with the camera on it) into its slot from above, outer face forward. The rear panel is already in place. The lid holds both panels in.
 2. **Bar on the lid.** Set `diff_bar` on the post of the lid. Put `pivot_bushing_M4` into the bar's centre hole from above, flange up, and drive an M4 × 12 through it into the post. Tighten fully: the bushing is clamped, and the bar turns freely on it.
@@ -326,9 +323,9 @@ Stick the camera to the inside of the front panel with double-sided tape or a li
 
 ## 10. Firmware, first run and calibration
 
-See [06_firmware/README.md](06_firmware/README.md) for details. In short:
+See [firmware/README.md](firmware/README.md) for details. In short:
 
-1. Flash the board with PlatformIO (`cd 06_firmware`, `pio run -t upload`) through the USB-C port marked **TTL**.
+1. Flash the board with PlatformIO (`cd firmware`, `pio run -t upload`) through the USB-C port marked **TTL**.
 2. Switch the rover on. Connect your phone to the `Rover` Wi-Fi network (password `12345678`) and open http://192.168.4.1.
 3. **Calibration** (Calibration tab). Put the rover on a stand so the wheels hang free. For each wheel:
    - set the neutral trim until the wheel stands still;
@@ -359,17 +356,17 @@ All STLs come from the CadQuery scripts in [`cad/`](cad). Model holes are the no
 | MG90S in the pod | 23.9 × 12.9 mm pocket for a 23.2 × 12.2 mm servo | `FIT`, `SHRINK` (`pod_wheel.py`) |
 | Cross horn in the wheel | arm width + 0.7 mm | `HORN_FIT` (`pod_wheel.py`) |
 | Wheel on the pod collar | Ø43.4 bore on a Ø42 collar | `SLIP_GAP` (`pod_wheel.py`) |
-| P1 / P2 pins pressed in | Ø12.3 hole for a Ø12 pin | `P1_PRESS` (`body_final.py`), `PIN_PRESS` (`suspension.py`) |
+| P1 / P2 pins pressed in | Ø12.3 hole for a Ø12 pin | `P1_PRESS` (`body.py`), `PIN_PRESS` (`suspension.py`) |
 | Bogie on the P2 shoulder | Ø14.7 for Ø14 | `PIN_RUN` (`suspension.py`) |
 | Rocker on the P1 pin | Ø12.7 for Ø12 | `P1_RUN` (`suspension.py`) |
-| M2 / M3 / M4 screwed into plastic | Ø2.05 / Ø3.1 / Ø4.1 (rocker stop holes: Ø2.9) | `TAP`, `STOP_TAP` (`body_final.py`); `M2_TAP` (`pod_wheel.py`), `M3_TAP` (`suspension.py`) |
-| M2 / M3 / M4 clearance | Ø3.0 / Ø3.8 / Ø4.8 | `CLR` (`body_final.py`); `M2_CLR` (`pod_wheel.py`), `M3_CLR` (`suspension.py`) |
-| Screw head counterbore | Ø5.8 × 3 mm (M4: Ø7.8 × 4 mm) | `HEAD` (`body_final.py`); `HEAD_D`, `HEAD_H` (`pod_wheel.py`) |
+| M2 / M3 / M4 screwed into plastic | Ø2.05 / Ø3.1 / Ø4.1 (rocker stop holes: Ø2.9) | `TAP`, `STOP_TAP` (`body.py`); `M2_TAP` (`pod_wheel.py`), `M3_TAP` (`suspension.py`) |
+| M2 / M3 / M4 clearance | Ø3.0 / Ø3.8 / Ø4.8 | `CLR` (`body.py`); `M2_CLR` (`pod_wheel.py`), `M3_CLR` (`suspension.py`) |
+| Screw head counterbore | Ø5.8 × 3 mm (M4: Ø7.8 × 4 mm) | `HEAD` (`body.py`); `HEAD_D`, `HEAD_H` (`pod_wheel.py`) |
 
 To regenerate the final set, install CadQuery (`pip install cadquery`) and run from `cad/`:
 
 ```bash
-python export_final.py ../06_final_print
+python export_final.py ../print
 ```
 
-This rebuilds everything in `1_changed/` and the body, differential and electronics parts in `2_unchanged/`. The suspension parts (`pod`, `front_arm`, `bogie`, `rocker_hub_L/R`, `pin_P2`) are defined in `suspension.py` and `pod_wheel.py`; the STLs in the repository are the ones the prototype was printed from.
+This rebuilds the body, wheel, differential and electronics parts in `print/`. The suspension parts (`pod`, `front_arm`, `bogie`, `rocker_hub_L/R`, `pin_P2`) are defined in `suspension.py` and `pod_wheel.py`; the STLs in the repository are the ones the prototype was printed from.

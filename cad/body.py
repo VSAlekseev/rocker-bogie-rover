@@ -27,6 +27,7 @@ P1_FLOOR = 5.0
 P1_PRESS = 12.0 - 0.1 + SHRINK
 
 SLEEVE_OD, SLEEVE_L = 8.0, 10.0
+STOP_TAP = TAP["M3"] - 0.2            # final: horizontal stop-screw holes were loose (3.1 -> 2.9)
 _r_stop = 21.1
 _a = 120 + math.degrees(math.asin((6 + SLEEVE_OD / 2) / _r_stop))
 STOPS = [(P1[0] + _r_stop * math.cos(math.radians(a)), P1[1] + _r_stop * math.sin(math.radians(a)))
@@ -51,11 +52,16 @@ STRAPS_X = (82.0, 122.0)
 CHG_Z = (11.7, 30.5)                         # charger 18.2 + 0.6
 CHG_X = (142.0, 173.9)
 CHG_LEDGE = 3.0
+CHG_PCB_TOP = Y0 + FLOOR + CHG_LEDGE + 1.6     # 62.0 (PCB up to 1.6 thick)
+CHG_CLAMP_X = 147.5
+CHG_BOSS_Z = (6.5, 35.7)
+CHG_BAR_Y0 = CHG_PCB_TOP + 4.0                 # bar underside 66 (4 mm free for wires over the PCB)
+CHG_BOSS_TOP = CHG_BAR_Y0 - 0.6                # 0.6 preload: screws bend the bar onto the PCB edges
 USB_C = (21.1, 63.2, 12.5, 7.0)               # z, y centre, w, h of rear-panel cut
 SWITCH = (-12.5, 64.0, 9.4, 5.0)              # z, y centre (w, h unused since v3)
 SWITCH_D = 8.0                                # v3: round switch, real Ø8
 CAM_Y, CAM_SQ, CAM_T = 100.0, 8.5 + SHRINK + 0.2, 5.0   # lens centre, module square, module depth
-LENS_D = 7.0 + SHRINK
+LENS_D = 10.0 + SHRINK + 0.2                  # final: real lens Ø10
 
 # differential
 DIFF_X = 145.0
@@ -123,11 +129,15 @@ def tub():
         b = b.cut(zcyl(*P1, CLR["M3"] / 2, *zs(zf - sg, zp)))
         b = b.cut(zcyl(*P1, HEAD["M3"][0] / 2, *zs(zf - sg, zf + sg * HEAD["M3"][1])))
         for x, y in STOPS:
-            b = b.cut(zcyl(x, y, TAP["M3"] / 2, *zs(sg * (ZW - 12), sg * (ZW + 1))))
+            b = b.cut(zcyl(x, y, STOP_TAP / 2, *zs(sg * (ZW - 12), sg * (ZW + 1))))
         b = b.cut(box(CABLE_NOTCH[0], CABLE_NOTCH[1], CABLE_NOTCH[2], Y1 + 1, *zs(sg * (ZI - 1), sg * (ZW + 1))))
     for xc in STRAPS_X:
         for sz in (1, -1):
             b = b.cut(box(xc - 10.5, xc + 10.5, Y0 - 1, YF + 1, *zs(sz * 22.3, sz * 25.7)))
+    # final: 2 bosses for the charger clamp bar (M2 screw-in)
+    for z in CHG_BOSS_Z:
+        b = b.union(ycyl(CHG_CLAMP_X, z, 3.0, YF - 0.01, CHG_BOSS_TOP))
+        b = b.cut(ycyl(CHG_CLAMP_X, z, TAP["M2"] / 2, YF - 1.5, CHG_BOSS_TOP + 1))
     # charger cradle: ledges under PCB edges + side lips
     z0, z1 = CHG_Z
     for zl0, zl1, h in ((z0, z0 + 1.5, CHG_LEDGE), (z1 - 1.5, z1, CHG_LEDGE),
@@ -195,7 +205,8 @@ CAM_BOSS = (8.0, 16.0, 92.0, 105.0)          # depth, width, y0, y1
 def front_panel():
     """v3: no camera boss/channel (blocked the camera); lens window only, camera glued/taped on the inner face."""
     p = panel_blank(1)
-    p = p.cut(cone_dir((XI0 - 0.01, CAM_Y, 0), (1, 0, 0), 6.0, LENS_D / 2, PANEL_T + 0.02))
+    p = p.cut(xcyl(CAM_Y, 0, LENS_D / 2, XI0 - 1, XI0 + PANEL_T + 1))                 # final: Ø10.6 through
+    p = p.cut(cone_dir((XI0 - 0.01, CAM_Y, 0), (1, 0, 0), LENS_D / 2 + 1.0, LENS_D / 2, 1.0))  # 1 mm chamfer outside
     return p
 
 
@@ -315,6 +326,29 @@ def bms_tray():
     p = p.union(box(-iL / 2 - 1.5, iL / 2 + 1.5, 4.99, 7.0, -iW / 2 - 1.5, iW / 2 + 1.5)
                 .cut(box(-iL / 2, iL / 2, 4.9, 7.1, -iW / 2, iW / 2)))
     return p
+
+
+def chg_clamp():
+    """charger clamp bar across the charger near its front end; feet press only the PCB edges."""
+    x0, x1 = CHG_CLAMP_X - 3.0, CHG_CLAMP_X + 3.0
+    z0, z1 = CHG_BOSS_Z[0] - 3.0, CHG_BOSS_Z[1] + 3.0
+    c = box(x0, x1, CHG_BAR_Y0, CHG_BAR_Y0 + 3.0, z0, z1)
+    cz0, cz1 = CHG_Z
+    for f0, f1 in ((cz0 + 0.3, cz0 + 2.8), (cz1 - 2.8, cz1 - 0.3)):
+        c = c.union(box(x0, x1, CHG_PCB_TOP, CHG_BAR_Y0 + 0.01, f0, f1))
+    for z in CHG_BOSS_Z:
+        c = c.cut(ycyl(CHG_CLAMP_X, z, CLR["M2"] / 2, CHG_BAR_Y0 - 1, CHG_BAR_Y0 + 4))
+    return c
+
+
+def board_clip(h=10.0):
+    """universal PCB edge clip: round column Ø10 on any deck grid hole, slot for the board edge at height h.
+    Rotate it around the screw to catch the edge, then tighten (M2x20 through, head on top)."""
+    r, slot, lip, eng0 = 5.0, 1.6 + SHRINK + 0.2, 2.0, 2.5
+    top = h + slot + lip
+    c = ycyl(0, 0, r, 0, top)
+    c = c.cut(box(eng0, r + 1, h, h + slot, -r - 1, r + 1))
+    return c.cut(ycyl(0, 0, CLR["M2"] / 2, -1, top + 1))
 
 
 def standoff(h):

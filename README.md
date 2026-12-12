@@ -2,7 +2,7 @@
 
 A small six-wheeled rover with Mars-rover-style rocker-bogie suspension. The body is 3D-printed. It is driven from a phone over Wi-Fi and streams video from its camera.
 
-![Assembled rover](04_assembly/1_overview.png)
+![Assembled rover](docs/1_overview.png)
 
 - **Wheels:** 6 × MG90S 360° (continuous rotation servos), one motor per wheel.
 - **Brain:** GOOUUU ESP32-S3-CAM (N16R8) with an OV5640 camera (OV2640 is supported too).
@@ -10,30 +10,35 @@ A small six-wheeled rover with Mars-rover-style rocker-bogie suspension. The bod
 - **Control:** a web page in the phone's browser with a joystick and 640×480 fullscreen video.
 - **Printing:** PLA+ on a Bambu Lab A1 mini; no part needs supports.
 
-## What's where
+## Repository layout
+
+```
+├── README.md        overview (this file)
+├── ASSEMBLY.md      build guide: parts, printing, assembly, wiring, first run
+├── LICENSE
+├── print/           all STL files to print + rocker.3mf (slicer project)
+├── cad/             CadQuery (Python) source of the printed parts
+├── firmware/        ESP32-S3 firmware (PlatformIO / Arduino IDE)
+└── docs/            drawings: assembly, wiring, layout inside the body
+```
 
 | Folder | Contents |
 |---|---|
-| [`06_final_print/`](06_final_print) | **The final set of parts to print.** Print this |
-| [`06_firmware/`](06_firmware) | ESP32-S3 firmware (PlatformIO / Arduino IDE) and its [README](06_firmware/README.md) |
-| [`ASSEMBLY.md`](ASSEMBLY.md) | **Build guide:** what to buy, what to print, assembly order, wiring, first run |
-| [`04_assembly/`](04_assembly) | Assembly drawings (images) |
-| [`05_electronics/power_wiring.png`](05_electronics/power_wiring.png) | Power and signal wiring, as built |
-| [`05_electronics/layout_final.png`](05_electronics/layout_final.png) | Where each module sits inside the body |
-| [`rocker.3mf`](rocker.3mf) | Bambu Studio / OrcaSlicer project with all final parts laid out on plates |
-| [`cad/`](cad) | Parametric CadQuery (Python) model that all STLs were generated from. Current body: `body_final.py`; `export_final.py` rebuilds `06_final_print` |
-| `01_test_pod_wheel/`, `02_suspension/`, `03_body/`, `03_body_v2/` | Earlier iterations, kept as design history. Don't print them: everything current is in `06_final_print` |
+| [`print/`](print) | **Every part to print**, one STL per part. The number of copies is in the file name (`_x2`, `_x6`). [`rocker.3mf`](print/rocker.3mf) is a Bambu Studio / OrcaSlicer project with all parts laid out on plates |
+| [`cad/`](cad) | Parametric CadQuery model the STLs come from. `export_final.py` regenerates them; see [ASSEMBLY.md, Appendix A](ASSEMBLY.md#appendix-a-fits-and-tuning-for-your-printer) |
+| [`firmware/`](firmware) | Firmware and its [README](firmware/README.md): flashing, web UI, settings, API |
+| [`docs/`](docs) | [Wiring](docs/power_wiring.png), [layout inside the body](docs/layout_final.png) and the assembly drawings used in [ASSEMBLY.md](ASSEMBLY.md) |
 
-> The other images in `05_electronics/` and `03_body_v2/` belong to earlier iterations and have Ukrainian labels. The current wiring and layout are the two files above.
+Earlier design iterations (test wheel, first suspension and body versions) are not in the current tree; they are in the first commits of the git history.
 
 ## Quick start
 
-1. Print everything in [`06_final_print/`](06_final_print). The number of copies is in the file name (`_x2`, `_x6`).
+1. Print everything in [`print/`](print). The number of copies is in the file name (`_x2`, `_x6`).
 2. Build it following [ASSEMBLY.md](ASSEMBLY.md).
-3. Flash the board following [06_firmware/README.md](06_firmware/README.md).
+3. Flash the board following [firmware/README.md](firmware/README.md).
 4. Connect your phone to the `Rover` Wi-Fi network (password `12345678`) and open http://192.168.4.1.
 
-> The access point password is set in [`06_firmware/rover/config.h`](06_firmware/rover/config.h) (`AP_PASS`). Change it before taking the rover out in public.
+> The access point password is set in [`firmware/rover/config.h`](firmware/rover/config.h) (`AP_PASS`). Change it before taking the rover out in public.
 
 ## Project status
 

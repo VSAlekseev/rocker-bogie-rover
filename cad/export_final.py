@@ -1,21 +1,18 @@
-"""Regenerate the final print set (06_final_print) from the CadQuery model.
+"""Regenerate the printed parts in print/ from the CadQuery model.
 
-Usage (from the cad/ folder):  python export_final.py ../06_final_print
+Usage (from the cad/ folder):  python export_final.py ../print
 
-Writes 1_changed/ and the body / differential / electronics parts of 2_unchanged/.
-The suspension parts in 2_unchanged/ (pod, front_arm, bogie, rocker_hub_L/R, pin_P2)
-come from suspension.py / pod_wheel.py and are kept as exported for the prototype.
+Writes the body, wheel, differential and electronics parts.
+The suspension parts (pod, front_arm, bogie, rocker_hub_L/R, pin_P2) are defined in
+suspension.py / pod_wheel.py; the STLs in print/ are the ones the prototype was printed from.
 """
 import os, sys
 import cadquery as cq
-import body_final as b
-sys.modules['body'] = b            # elec_v1 imports "body": make it use the final model
+import body as b
 import elec_v1 as e1, pod_wheel as pw
 
-out = sys.argv[1] if len(sys.argv) > 1 else '../06_final_print'
-CH, UN = f'{out}/1_changed', f'{out}/2_unchanged'
-for d in (CH, UN):
-    os.makedirs(d, exist_ok=True)
+out = sys.argv[1] if len(sys.argv) > 1 else '../print'
+os.makedirs(out, exist_ok=True)
 
 up = lambda p: p.rotate((0, 0, 0), (1, 0, 0), 90)            # model Y-up -> print Z-up
 
@@ -29,7 +26,7 @@ def on_bed(p, rx=0, ry=0):
 
 x, y = b.STOPS[0]
 wheel = pw.wheel()
-changed = {
+parts = {
     'body_tub_x1': on_bed(up(b.tub())),
     'front_panel_lens10_x1': on_bed(b.front_panel(), ry=-90),
     'rear_panel_switch8_x1': on_bed(b.rear_panel(), ry=-90),
@@ -38,8 +35,6 @@ changed = {
     'bms_tray_48x20_x1': on_bed(up(e1.bms_tray())),
     'charger_clamp_x1': on_bed(up(b.chg_clamp()), rx=180),
     'board_clip_h10_x6': on_bed(up(b.board_clip(10.0))),
-}
-unchanged = {
     'lid_x1': on_bed(up(b.lid())),
     'deck_x1': on_bed(up(b.deck())),
     'diff_bar_x1': on_bed(up(b.diff_bar())),
@@ -52,7 +47,6 @@ unchanged = {
     'stop_sleeve_x4': on_bed(b.sleeve(x, y)),
     'lm2596_plate_x1': on_bed(up(b.lm2596_plate())),
 }
-for d, parts in ((CH, changed), (UN, unchanged)):
-    for n, p in parts.items():
-        cq.exporters.export(p, f'{d}/{n}.stl', tolerance=0.02, angularTolerance=0.1)
-        print(os.path.basename(d), n)
+for n, p in parts.items():
+    cq.exporters.export(p, f'{out}/{n}.stl', tolerance=0.02, angularTolerance=0.1)
+    print(n)
